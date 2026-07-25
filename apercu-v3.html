@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Entretien ménager Vert &amp; Net — Faire briller sans polluer</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --forest:#12372F; --deep:#1F5144; --mid:#35795B; --bright:#479C74;
+  --mint:#92CFAE;  --pale:#DDF0E4;  --brass:#B0824A;
+
+  --ink:#0C1F19; --body:#41544C; --muted:#6B7D75;
+  --paper:#FFFFFF; --wash:#F4F8F5; --sink:#EAF1EC;
+  --line:rgba(18,55,47,.11); --line-strong:rgba(18,55,47,.2);
+  --shadow-s:0 1px 2px rgba(12,31,25,.05), 0 4px 14px -8px rgba(12,31,25,.18);
+  --shadow-m:0 2px 6px rgba(12,31,25,.06), 0 18px 40px -24px rgba(12,31,25,.3);
+  --shadow-l:0 30px 70px -40px rgba(12,31,25,.55);
+
+  /* cartes vert pâle sur fond forêt (décision figée) */
+  --feat-bg:#DDF0E4; --feat-ink:#12372F; --feat-body:#37564A; --feat-ico:#FFFFFF;
+
+  --r-s:10px; --r-m:16px; --r-l:24px; --r-xl:34px;
+  --sans:'Outfit',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --serif:'Fraunces',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
+  --shell:1180px;
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#E6F0EA; --body:#B2C6BC; --muted:#8CA096;
+    --paper:#101F1A; --wash:#0B1714; --sink:#16281F;
+    --line:rgba(146,207,174,.14); --line-strong:rgba(146,207,174,.28);
+    --pale:#1B3A2F; --mint:#9FD9BB;
+    --feat-bg:#1C3B31; --feat-ink:#EAF4EE; --feat-body:#B0C8BD; --feat-ico:#264A3D;
+    --shadow-s:0 1px 2px rgba(0,0,0,.4), 0 4px 14px -8px rgba(0,0,0,.6);
+    --shadow-m:0 2px 6px rgba(0,0,0,.4), 0 18px 40px -24px rgba(0,0,0,.8);
+    --shadow-l:0 30px 70px -40px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="light"]{
+  --ink:#0C1F19; --body:#41544C; --muted:#6B7D75;
+  --paper:#FFFFFF; --wash:#F4F8F5; --sink:#EAF1EC;
+  --line:rgba(18,55,47,.11); --line-strong:rgba(18,55,47,.2);
+  --pale:#DDF0E4; --mint:#92CFAE;
+  --feat-bg:#DDF0E4; --feat-ink:#12372F; --feat-body:#37564A; --feat-ico:#FFFFFF;
+  --shadow-s:0 1px 2px rgba(12,31,25,.05), 0 4px 14px -8px rgba(12,31,25,.18);
+  --shadow-m:0 2px 6px rgba(12,31,25,.06), 0 18px 40px -24px rgba(12,31,25,.3);
+  --shadow-l:0 30px 70px -40px rgba(12,31,25,.55);
+}
+:root[data-theme="dark"]{
+  --ink:#E6F0EA; --body:#B2C6BC; --muted:#8CA096;
+  --paper:#101F1A; --wash:#0B1714; --sink:#16281F;
+  --line:rgba(146,207,174,.14); --line-strong:rgba(146,207,174,.28);
+  --pale:#1B3A2F; --mint:#9FD9BB;
+  --feat-bg:#1C3B31; --feat-ink:#EAF4EE; --feat-body:#B0C8BD; --feat-ico:#264A3D;
+  --shadow-s:0 1px 2px rgba(0,0,0,.4), 0 4px 14px -8px rgba(0,0,0,.6);
+  --shadow-m:0 2px 6px rgba(0,0,0,.4), 0 18px 40px -24px rgba(0,0,0,.8);
+  --shadow-l:0 30px 70px -40px rgba(0,0,0,.9);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--wash);color:var(--body);
+  font-family:var(--sans);font-size:17px;line-height:1.65;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--ink);font-weight:600;
+  line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:600;font-variation-settings:'SOFT' 30,'WONK' 1}
+h2{font-size:clamp(1.9rem,4.2vw,2.9rem)}
+h3{font-size:1.3rem;letter-spacing:-.01em}
+h4{font-size:1.06rem;font-family:var(--sans);font-weight:600;letter-spacing:-.005em;line-height:1.35}
+p{margin:0}
+:focus-visible{outline:3px solid var(--bright);outline-offset:3px;border-radius:4px}
+
+.shell{max-width:var(--shell);margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+section{padding:clamp(4.2rem,9vw,7rem) 0;position:relative}
+.lede{font-size:1.08rem;line-height:1.7;color:var(--body);max-width:62ch}
+
+/* Eyebrow — mono = registre "protocole / traçabilité" */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5em;
+  font-family:var(--mono);font-size:.7rem;font-weight:500;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--mid);
+}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--mid);opacity:.55}
+.eyebrow.plain::before{display:none}
+
+.head{max-width:66ch;margin-bottom:clamp(2rem,4vw,3rem)}
+.head h2{margin:.7rem 0 .8rem}
+.head.mid{margin-left:auto;margin-right:auto;text-align:center}
+.head.mid .eyebrow::before{display:none}
+
+.serif-accent{font-style:italic;color:var(--mid);font-variation-settings:'SOFT' 60,'WONK' 1}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  padding:.92rem 1.5rem;border-radius:999px;font-weight:600;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),
+  background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-solid{background:var(--deep);color:#fff;box-shadow:var(--shadow-m)}
+.btn-solid:hover{background:var(--mid)}
+.btn-line{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+.btn-line:hover{border-color:var(--mid);background:var(--paper)}
+.btn-light{background:#fff;color:var(--forest);box-shadow:var(--shadow-m)}
+.btn-light:hover{background:var(--pale)}
+.btn-sm{padding:.6rem 1.05rem;font-size:.87rem}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1!important;transform:none!important;transition:none}
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{position:sticky;top:0;z-index:60;background:var(--paper);
+  background:color-mix(in srgb,var(--paper) 86%,transparent);
+  backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--shell);margin:0 auto;padding:.7rem clamp(1.1rem,4vw,2rem);
+  display:flex;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.65rem;flex-shrink:0}
+.brand img{width:42px;height:42px;border-radius:12px;object-fit:cover;box-shadow:var(--shadow-s)}
+.brand-tx{display:flex;flex-direction:column;line-height:1.12}
+.brand-tx small{font-size:.7rem;color:var(--muted);letter-spacing:.02em}
+.brand-tx b{font-family:var(--serif);font-size:1.07rem;font-weight:600;color:var(--ink)}
+.nav-links{display:flex;align-items:center;gap:.15rem;margin-left:auto}
+.nav-links a{padding:.5rem .8rem;border-radius:8px;font-size:.93rem;font-weight:500;
+  color:var(--body);transition:color .2s,background .2s;position:relative}
+.nav-links a:hover{color:var(--ink);background:var(--sink)}
+.nav-links a.on{color:var(--deep);font-weight:600}
+.nav-links a.on::after{content:'';position:absolute;left:.8rem;right:.8rem;bottom:.28rem;
+  height:2px;border-radius:2px;background:var(--bright)}
+.nav-links a.btn.on::after{display:none}
+.nav-links a.btn:hover{background:var(--mid)}
+.nav-tools{display:flex;align-items:center;gap:.5rem;margin-left:.4rem}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
+  background:transparent;display:grid;place-items:center;cursor:pointer;
+  font-size:1rem;transition:background .2s,border-color .2s}
+.icon-btn:hover{background:var(--sink);border-color:var(--line-strong)}
+.nav-burger{display:none}
+@media (max-width:960px){
+  .nav-links{position:fixed;inset:64px 0 auto 0;flex-direction:column;align-items:stretch;
+    background:var(--paper);border-bottom:1px solid var(--line);padding:.6rem 1rem 1.1rem;
+    gap:.1rem;box-shadow:var(--shadow-m);transform:translateY(-130%);
+    transition:transform .35s var(--ease);margin-left:0}
+  .nav.open .nav-links{transform:none}
+  .nav-links a{padding:.85rem .7rem;font-size:1rem}
+  .nav-links a.on::after{display:none}
+  .nav-tools{margin-left:auto}
+  .nav-burger{display:grid}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{padding:clamp(2.4rem,5vw,4rem) 0 clamp(3rem,6vw,4.5rem);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:2.4rem}}
+
+.status{display:inline-flex;align-items:center;gap:.6rem;padding:.44rem .5rem .44rem .55rem;
+  border:1px solid var(--line-strong);border-radius:999px;background:var(--paper);
+  font-family:var(--mono);font-size:.72rem;line-height:1.3;letter-spacing:.04em;color:var(--body);
+  box-shadow:var(--shadow-s)}
+@media (max-width:560px){
+  .status{font-size:.63rem;gap:.45rem;padding:.36rem .4rem .36rem .5rem;letter-spacing:.02em}
+  .status .tag{padding:.14rem .45rem}
+}
+.status .dot{width:7px;height:7px;border-radius:50%;background:var(--brass);flex-shrink:0;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--brass) 22%,transparent)}
+.status b{color:var(--ink);font-weight:600}
+.status .tag{background:var(--sink);border-radius:999px;padding:.16rem .55rem;color:var(--muted)}
+
+.hero h1{margin:1.2rem 0 0}
+.hero h1 .em{display:block;color:var(--mid);font-style:italic;
+  font-variation-settings:'SOFT' 70,'WONK' 1}
+.hero .lede{margin:1.3rem 0 0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.9rem}
+
+/* Fiche d'identité — chiffres réels */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:2.4rem;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{padding:1.1rem 1.1rem 1.1rem 0;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact b{display:block;font-family:var(--serif);font-size:1.75rem;font-weight:600;
+  color:var(--ink);line-height:1;letter-spacing:-.02em}
+.fact span{display:block;margin-top:.35rem;font-size:.8rem;line-height:1.35;color:var(--muted)}
+@media (max-width:560px){
+  .fact{padding:.9rem .7rem .9rem 0}
+  .fact b{font-size:1.4rem}
+  .fact span{font-size:.72rem}
+}
+
+/* Portrait — rectangle arrondi + cadre décalé (décision figée) */
+.portrait{position:relative;justify-self:center;width:min(100%,430px)}
+.portrait-img{position:relative;z-index:2;border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:var(--shadow-l);background:var(--sink)}
+.portrait-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.portrait::before{content:'';position:absolute;z-index:1;inset:18px -18px -18px 18px;
+  border:1.5px solid var(--mint);border-radius:var(--r-xl);opacity:.85}
+.badge{position:absolute;z-index:3;left:-14px;bottom:26px;background:var(--paper);
+  border:1px solid var(--line);border-radius:var(--r-m);padding:.75rem .95rem;
+  box-shadow:var(--shadow-m);max-width:225px}
+.badge .k{font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--mid);display:block;margin-bottom:.2rem}
+.badge .v{font-size:.87rem;line-height:1.35;color:var(--ink);font-weight:500}
+@media (max-width:900px){.badge{left:auto;right:-6px}}
+@media (max-width:420px){.badge{position:static;margin-top:1rem;max-width:none}
+  .portrait::before{inset:14px -12px -14px 14px}}
+
+/* ============================================================
+   BARRE DE MARCHÉ (filtre)
+   ============================================================ */
+.market{background:var(--forest);
+  border-radius:var(--r-l);box-shadow:var(--shadow-m);padding:.55rem;
+  display:flex;align-items:center;gap:.4rem;overflow-x:auto;scrollbar-width:none}
+.market::-webkit-scrollbar{display:none}
+.market-lab{font-family:var(--mono);font-size:.66rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--mint);padding:0 .7rem 0 .85rem;white-space:nowrap;flex-shrink:0}
+.mbtn{flex:0 0 auto;padding:.6rem 1.05rem;border-radius:999px;border:1px solid transparent;
+  background:transparent;color:rgba(255,255,255,.82);font-size:.9rem;font-weight:500;
+  cursor:pointer;transition:background .22s,color .22s;white-space:nowrap}
+.mbtn:hover{background:rgba(255,255,255,.1);color:#fff}
+.mbtn[aria-pressed="true"]{background:#fff;color:var(--forest);font-weight:600}
+@media (max-width:640px){.market-lab{display:none}.market{border-radius:var(--r-m)}}
+
+/* ============================================================
+   À PROPOS
+   ============================================================ */
+.about{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr;gap:2rem}}
+.about-quote{font-family:var(--serif);font-size:clamp(1.35rem,2.6vw,1.75rem);
+  line-height:1.32;color:var(--ink);font-weight:500;letter-spacing:-.01em;
+  border-left:2px solid var(--bright);padding-left:1.4rem;font-variation-settings:'SOFT' 40}
+.about-body{margin-top:1.5rem;font-size:1.04rem;line-height:1.75}
+.about-body strong{color:var(--ink);font-weight:600}
+.sig{margin-top:1.6rem;display:flex;align-items:center;gap:.8rem;
+  padding-top:1.3rem;border-top:1px solid var(--line)}
+.sig img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 20%}
+.sig div{line-height:1.3}
+.sig b{display:block;color:var(--ink);font-weight:600;font-size:.98rem}
+.sig span{font-size:.83rem;color:var(--muted)}
+
+.creds{display:grid;gap:.6rem}
+.cred{display:flex;gap:.9rem;align-items:flex-start;padding:1rem 1.1rem;
+  background:var(--wash);border:1px solid var(--line);border-radius:var(--r-m)}
+.cred .ci{width:34px;height:34px;border-radius:9px;background:var(--paper);
+  border:1px solid var(--line);display:grid;place-items:center;font-size:1rem;flex-shrink:0}
+.cred b{display:block;color:var(--ink);font-size:.95rem;font-weight:600;line-height:1.3}
+.cred span{font-size:.87rem;line-height:1.5;color:var(--muted)}
+
+/* ============================================================
+   SERVICES / PROTOCOLES
+   ============================================================ */
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+@media (max-width:820px){.svc-grid{grid-template-columns:1fr}}
+.svc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);
+  padding:1.6rem 1.6rem 1.3rem;box-shadow:var(--shadow-s);
+  transition:box-shadow .3s var(--ease),transform .3s var(--ease),border-color .3s,opacity .35s}
+.svc:hover{box-shadow:var(--shadow-m);transform:translateY(-3px);border-color:var(--line-strong)}
+.svc.hide{display:none}
+.svc-top{display:flex;align-items:flex-start;gap:.9rem;margin-bottom:.9rem}
+.svc-ico{width:46px;height:46px;border-radius:13px;background:var(--pale);
+  display:grid;place-items:center;font-size:1.3rem;flex-shrink:0}
+.svc-top h3{margin-top:.35rem}
+.svc-meta{margin-left:auto;text-align:right;flex-shrink:0}
+.svc-meta b{display:block;font-family:var(--mono);font-size:1.15rem;color:var(--deep);
+  font-weight:500;line-height:1}
+.svc-meta span{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted)}
+.svc>p{font-size:.98rem;line-height:1.65}
+.svc details{margin-top:1.15rem;border-top:1px solid var(--line);padding-top:.3rem}
+.svc summary{cursor:pointer;list-style:none;padding:.75rem 0 .3rem;
+  font-size:.9rem;font-weight:600;color:var(--deep);display:flex;align-items:center;gap:.5rem}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary::after{content:'+';margin-left:auto;font-family:var(--mono);font-size:1.1rem;
+  color:var(--mid);transition:transform .3s var(--ease)}
+.svc details[open] summary::after{transform:rotate(45deg)}
+.proto{max-height:400px;overflow-y:auto;padding:.3rem .6rem .5rem 0;margin-top:.4rem}
+.proto h5{font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--ink);
+  margin:1.1rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--paper);z-index:1}
+.proto h5:first-child{margin-top:.2rem}
+.proto h5.x{color:var(--brass)}
+.proto ul{list-style:none;margin:0;padding:0}
+.proto li{position:relative;padding:.3rem 0 .3rem 1.35rem;font-size:.87rem;line-height:1.45}
+.proto li::before{content:'';position:absolute;left:.15rem;top:.72rem;width:5px;height:5px;
+  border-radius:1px;background:var(--mint);transform:rotate(45deg)}
+.proto li strong{color:var(--ink);font-weight:600;display:block}
+.proto li .d{display:block;color:var(--muted);font-size:.79rem;line-height:1.4}
+.proto em{color:var(--brass);font-style:normal;font-size:.78rem}
+
+/* ============================================================
+   POURQUOI (fond forêt)
+   ============================================================ */
+.why{background:var(--forest);color:rgba(255,255,255,.8);
+  border-radius:var(--r-xl);margin:0 clamp(.6rem,3vw,1.6rem);overflow:hidden}
+.why::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 82% 12%,rgba(146,207,174,.16),transparent 26rem)}
+.why .head{position:relative;z-index:1}
+.why h2,.why .eyebrow{color:#fff}
+.why .eyebrow{color:var(--mint)}
+.why .eyebrow::before{background:var(--mint)}
+.why .lede{color:rgba(255,255,255,.76)}
+.why-grid{position:relative;z-index:1;display:grid;
+  grid-template-columns:repeat(3,1fr);gap:.9rem}
+@media (max-width:880px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.why-grid{grid-template-columns:1fr}}
+.feat{background:var(--feat-bg);border-radius:var(--r-m);padding:1.4rem 1.35rem;
+  transition:transform .3s var(--ease)}
+.feat:hover{transform:translateY(-4px)}
+.feat .fi{width:40px;height:40px;border-radius:11px;background:var(--feat-ico);display:grid;
+  place-items:center;font-size:1.1rem;margin-bottom:.85rem;box-shadow:var(--shadow-s)}
+.feat h4{color:var(--feat-ink);margin-bottom:.4rem}
+.feat p{font-size:.9rem;line-height:1.55;color:var(--feat-body)}
+
+/* ============================================================
+   GALERIES
+   ============================================================ */
+.gal-head{display:flex;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.chipcat{display:inline-flex;align-items:center;gap:.45rem;background:var(--pale);
+  color:var(--deep);border-radius:999px;padding:.42rem .95rem;font-size:.83rem;font-weight:600}
+.gal-nav{margin-left:auto;display:flex;gap:.4rem}
+.rail{display:flex;gap:.75rem;overflow-x:auto;padding:.2rem .1rem 1rem;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 auto;scroll-snap-align:center}
+/* hauteur fixe + largeur naturelle : alignées, jamais recadrées */
+.shot{height:330px;width:auto;border-radius:var(--r-m);cursor:zoom-in;
+  box-shadow:var(--shadow-s);transition:transform .35s var(--ease),box-shadow .35s}
+.shot:hover{transform:translateY(-4px) scale(1.012);box-shadow:var(--shadow-m)}
+@media (max-width:560px){.shot{height:250px}}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:.3rem}
+.dots button{width:7px;height:7px;padding:0;border:none;border-radius:99px;
+  background:var(--mint);opacity:.45;cursor:pointer;transition:width .25s,opacity .25s}
+.dots button.on{width:22px;opacity:1;background:var(--mid)}
+
+.chalet-note{text-align:center;max-width:600px;margin:1.4rem auto 0}
+.chalet-note a{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--ink);
+  display:inline-flex;align-items:center;gap:.4rem;transition:color .2s}
+.chalet-note a:hover{color:var(--mid)}
+.chalet-note p{margin-top:.5rem;font-size:.95rem;color:var(--muted)}
+
+/* Lightbox */
+.lbox{position:fixed;inset:0;z-index:200;background:rgba(8,20,16,.94);
+  display:none;place-items:center;padding:1.2rem;backdrop-filter:blur(6px)}
+.lbox.on{display:grid}
+.lbox img{max-width:100%;max-height:84vh;border-radius:var(--r-m);box-shadow:var(--shadow-l)}
+.lbox-close{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;
+  font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
+.lbox-close:hover{background:rgba(255,255,255,.2)}
+.lbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);
+  color:#fff;font-size:1.5rem;cursor:pointer;display:grid;place-items:center}
+.lbox-nav:hover{background:rgba(255,255,255,.2)}
+.lbox-nav.p{left:1rem}.lbox-nav.n{right:1rem}
+.lbox-cap{position:absolute;bottom:1.2rem;left:0;right:0;text-align:center;
+  color:rgba(255,255,255,.8);font-size:.87rem;font-family:var(--mono)}
+
+/* ============================================================
+   AVIS
+   ============================================================ */
+.rev-filters{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.fbtn{padding:.5rem 1rem;border-radius:999px;border:1px solid var(--line-strong);
+  background:transparent;font-size:.87rem;font-weight:500;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s}
+.fbtn:hover{background:var(--paper)}
+.fbtn[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep);font-weight:600}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media (max-width:900px){.rev-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.rev-grid{grid-template-columns:1fr}}
+.rev{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);
+  padding:1.4rem 1.4rem 1.2rem;position:relative;overflow:hidden;box-shadow:var(--shadow-s)}
+.rev.hide{display:none}
+.rev-top{display:flex;align-items:center;gap:.7rem;margin-bottom:.6rem}
+.av{width:38px;height:38px;border-radius:50%;background:var(--pale);color:var(--deep);
+  display:grid;place-items:center;font-weight:600;font-size:.95rem;flex-shrink:0}
+.rev-top b{color:var(--ink);font-weight:600;font-size:.95rem}
+.rev-top svg,.rev-top .em{margin-left:auto;flex-shrink:0}
+.stars{color:var(--brass);letter-spacing:.12em;font-size:.9rem;margin-bottom:.45rem}
+.rev p{font-size:.93rem;line-height:1.6;position:relative;z-index:1}
+.rev::after{content:'”';position:absolute;right:.9rem;bottom:-1.9rem;font-family:var(--serif);
+  font-size:5rem;color:var(--pale);pointer-events:none;line-height:1}
+
+/* ============================================================
+   SECTEURS + VÉRIFICATEUR
+   ============================================================ */
+.zone{position:relative;border-radius:var(--r-xl);overflow:hidden;
+  margin:0 clamp(.6rem,3vw,1.6rem);color:#fff;
+  background:linear-gradient(rgba(18,55,47,.82),rgba(18,55,47,.88)),
+  url('images/fenetre-lit.jpg') center 44%/cover}
+.zone-in{position:relative;z-index:1;padding:clamp(3rem,6vw,4.4rem) clamp(1.2rem,5vw,3rem);
+  text-align:center}
+.zone h2,.zone .eyebrow{color:#fff}
+.zone .eyebrow{color:var(--mint)}
+.zone::after{content:'';position:absolute;inset:16px;border:1px solid rgba(255,255,255,.28);
+  border-radius:calc(var(--r-xl) - 8px);pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;
+  max-width:720px;margin:1.6rem auto 0}
+.chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);
+  padding:.55rem 1.1rem;border-radius:999px;font-size:.9rem;font-weight:500;
+  backdrop-filter:blur(6px)}
+.checker{max-width:430px;margin:2rem auto 0}
+.checker-in{display:flex;gap:.5rem;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.35rem .35rem .35rem 1.1rem;
+  backdrop-filter:blur(6px)}
+.checker input{flex:1;min-width:0;background:transparent;border:none;color:#fff;
+  font-size:.95rem;outline:none}
+.checker input::placeholder{color:rgba(255,255,255,.6)}
+.checker button{flex-shrink:0}
+.checker-out{margin-top:.9rem;font-size:.92rem;min-height:1.4rem;font-weight:500}
+.checker-out.ok{color:var(--mint)}
+.checker-out.no{color:#F3D9B0}
+
+/* ============================================================
+   ASSISTANT + FORMULAIRE
+   ============================================================ */
+.ct-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(1.4rem,4vw,2.6rem);align-items:start}
+@media (max-width:920px){.ct-grid{grid-template-columns:1fr}}
+.ct-item{display:flex;align-items:center;gap:.9rem;padding:.95rem 1.1rem;background:var(--paper);
+  border:1px solid var(--line);border-radius:var(--r-m);margin-bottom:.6rem;
+  transition:border-color .2s,box-shadow .2s}
+.ct-item:hover{border-color:var(--line-strong);box-shadow:var(--shadow-s)}
+.ct-ico{width:42px;height:42px;border-radius:50%;background:var(--wash);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
+.ct-item small{display:block;font-family:var(--mono);font-size:.63rem;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted)}
+.ct-item a,.ct-item b{color:var(--ink);font-weight:600;font-size:.95rem;word-break:break-word}
+.ct-item a:hover{color:var(--mid)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);
+  padding:clamp(1.4rem,3vw,2rem);box-shadow:var(--shadow-m)}
+.notice{display:flex;gap:.75rem;background:var(--sink);border:1px solid var(--line);
+  border-left:3px solid var(--brass);border-radius:var(--r-s);padding:.9rem 1rem;
+  font-size:.88rem;line-height:1.55;margin-bottom:1.4rem}
+.notice .ni{font-size:1rem;flex-shrink:0}
+
+/* Assistant */
+.wiz-steps{display:flex;gap:.4rem;margin-bottom:1.2rem}
+.wiz-steps i{flex:1;height:3px;border-radius:2px;background:var(--sink);transition:background .3s}
+.wiz-steps i.on{background:var(--bright)}
+.wiz-q{font-family:var(--mono);font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:.7rem}
+.wiz-opts{display:grid;gap:.5rem;margin-bottom:1rem}
+.wiz-opts.two{grid-template-columns:1fr 1fr}
+@media (max-width:480px){.wiz-opts.two{grid-template-columns:1fr}}
+.opt{text-align:left;padding:.85rem 1rem;border-radius:var(--r-m);border:1px solid var(--line);
+  background:var(--wash);cursor:pointer;font-size:.93rem;font-weight:500;
+  transition:border-color .2s,background .2s,transform .2s}
+.opt:hover{border-color:var(--mid);transform:translateX(2px)}
+.opt[aria-pressed="true"]{border-color:var(--deep);background:var(--pale);font-weight:600;color:var(--ink)}
+.opt small{display:block;font-weight:400;font-size:.79rem;color:var(--muted);margin-top:.12rem}
+.wiz-panel{display:none}
+.wiz-panel.on{display:block;animation:fade .35s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wiz-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
+.recap{background:var(--pale);border-radius:var(--r-m);padding:1rem 1.1rem;margin-bottom:1rem}
+.recap b{font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--deep);display:block;margin-bottom:.4rem}
+.recap p{font-size:.9rem;line-height:1.6;color:var(--ink)}
+
+/* Form */
+.fg{margin-bottom:.95rem}
+.fg label{display:block;font-size:.83rem;font-weight:600;color:var(--ink);margin-bottom:.35rem}
+.fg input,.fg select,.fg textarea{width:100%;padding:.8rem .95rem;border-radius:var(--r-s);
+  border:1px solid var(--line-strong);background:var(--wash);font-size:.95rem;
+  transition:border-color .2s,box-shadow .2s;font-family:var(--sans)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--bright);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--bright) 18%,transparent)}
+.fg textarea{min-height:120px;resize:vertical}
+.fg-2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media (max-width:480px){.fg-2{grid-template-columns:1fr}}
+.fstatus{text-align:center;margin-top:.9rem;font-weight:500;font-size:.9rem;display:none}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq{display:grid;gap:.55rem;max-width:820px;margin:0 auto}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);
+  padding:0 1.2rem;transition:border-color .2s}
+.faq details[open]{border-color:var(--line-strong);box-shadow:var(--shadow-s)}
+.faq summary{cursor:pointer;list-style:none;padding:1.05rem 0;font-weight:600;color:var(--ink);
+  font-size:.98rem;display:flex;align-items:center;gap:.8rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';margin-left:auto;font-family:var(--mono);color:var(--mid);
+  font-size:1.15rem;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 0 1.15rem;font-size:.93rem;line-height:1.7;border-top:1px solid var(--line);
+  padding-top:.9rem;margin-top:-.1rem}
+
+/* ============================================================
+   FOOTER + FLOTTANT
+   ============================================================ */
+footer{background:var(--forest);color:rgba(255,255,255,.62);padding:3.4rem 0 2rem;margin-top:1rem}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;padding-bottom:2.2rem;
+  border-bottom:1px solid rgba(255,255,255,.12)}
+@media (max-width:760px){.f-grid{grid-template-columns:1fr;gap:1.6rem}}
+.f-brand{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem}
+.f-brand img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.f-brand b{font-family:var(--serif);color:#fff;font-size:1.1rem;font-weight:600}
+.f-slogan{font-family:var(--serif);font-style:italic;color:var(--mint);font-size:1.02rem}
+footer h5{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mint);margin:0 0 .9rem;font-weight:500}
+footer nav{display:flex;flex-direction:column;gap:.5rem}
+footer a{font-size:.92rem;transition:color .2s}
+footer a:hover{color:#fff}
+.f-bot{padding-top:1.4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.8rem;color:rgba(255,255,255,.42)}
+
+.fab{position:fixed;right:1rem;bottom:1rem;z-index:70;display:none;gap:.5rem}
+.fab a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  box-shadow:var(--shadow-m);background:var(--deep);color:#fff;font-size:1.3rem}
+.fab a.msg{background:#0084FF}
+@media (max-width:760px){.fab{display:flex}footer{padding-bottom:5.5rem}}
+
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+
+<!-- ============================= NAV ============================= -->
+<div class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#top" class="brand">
+      <img src="images/IMG_0283.jpeg" alt="Logo Vert &amp; Net">
+      <span class="brand-tx"><small>Entretien ménager</small><b>Vert &amp; Net</b></span>
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#a-propos">À propos</a>
+      <a href="#services">Services</a>
+      <a href="#pourquoi">Pourquoi moi</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#avis">Avis</a>
+      <a href="#secteurs">Secteurs</a>
+      <a href="#contact" class="btn btn-solid btn-sm" style="margin-left:.4rem">Me joindre</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="themeBtn" aria-label="Changer le thème" title="Thème clair / sombre">◐</button>
+      <button class="icon-btn nav-burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= HERO ============================= -->
+<header class="hero" id="top">
+  <div class="shell hero-grid">
+    <div>
+      <div class="status rv">
+        <span class="dot"></span>
+        <b>Horaire complet</b>
+        <span class="tag">liste d'attente ouverte</span>
+      </div>
+      <h1 class="rv">Faire briller<span class="em">sans polluer</span></h1>
+      <p class="lede rv">Entretien ménager écologique sécuritaire pour les enfants et les animaux. Biodégradable pour les fosses septiques.</p>
+      <div class="hero-cta rv">
+        <a href="#contact" class="btn btn-solid">Demander une estimation</a>
+        <a href="tel:4508218141" class="btn btn-line">📞 (450) 821-8141</a>
+      </div>
+      <div class="facts rv">
+        <div class="fact"><b>7 ans</b><span>en désinfection &amp; biosécurité</span></div>
+        <div class="fact"><b>2 M$</b><span>assurance responsabilité civile</span></div>
+        <div class="fact"><b>7</b><span>municipalités desservies</span></div>
+      </div>
+    </div>
+    <div class="portrait rv">
+      <div class="portrait-img"><img src="images/Image 1.jpeg" alt="Catherine Lessard, propriétaire" fetchpriority="high"></div>
+      <div class="badge">
+        <span class="k">Milieux critiques</span>
+        <span class="v">Protocoles de santé, vétérinaire et animalier — appliqués chez vous.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================= MARCHÉ ============================= -->
+<div class="shell">
+  <div class="market" role="group" aria-label="Filtrer par type de propriété">
+    <span class="market-lab">Vous êtes</span>
+    <button class="mbtn" data-market="all" aria-pressed="true">Tout voir</button>
+    <button class="mbtn" data-market="residentiel" aria-pressed="false">🏠 Résidentiel</button>
+    <button class="mbtn" data-market="locatif" aria-pressed="false">🔑 Locatif &amp; Airbnb</button>
+    <button class="mbtn" data-market="commercial" aria-pressed="false">🏢 Commercial</button>
+  </div>
+</div>
+
+<!-- ============================= À PROPOS ============================= -->
+<section class="about" id="a-propos">
+  <div class="shell about-grid">
+    <div class="rv">
+      <span class="eyebrow">À propos</span>
+      <h2 style="margin:.8rem 0 1.4rem">Catherine Lessard, <span class="serif-accent">propriétaire</span></h2>
+      <p class="about-quote">« Faire briller sans polluer », c'est plus qu'un slogan — c'est ma façon de travailler.</p>
+      <div class="sig">
+        <img src="images/Image 1.jpeg" alt="">
+        <div><b>Catherine Lessard</b><span>Entreprise individuelle · Laurentides &amp; Lanaudière</span></div>
+      </div>
+    </div>
+    <div class="rv">
+      <p class="about-body"><strong>Bonjour à tous&nbsp;!</strong></p>
+      <p class="about-body" style="margin-top:.5rem">Avec mes 7 ans d'expérience en protocoles de désinfection, de stérilisation et de biosécurité en milieux critiques (santé, vétérinaire et animalier), je mets désormais cette expertise au service de vos propriétés et commerces dans les Laurentides et Lanaudière.</p>
+      <div class="creds" style="margin-top:1.8rem">
+        <div class="cred"><span class="ci">🩺</span><div><b>Une méthode, pas une routine</b><span>Chaque service suit un protocole écrit, vérifiable point par point.</span></div></div>
+        <div class="cred"><span class="ci">🌱</span><div><b>Produits québécois véganes</b><span>Efficaces, biodégradables, sans danger pour les fosses septiques.</span></div></div>
+        <div class="cred"><span class="ci">💼</span><div><b>Enregistrée, assurée, facturée</b><span>Assurance responsabilité civile de 2 M$ et facturation en règle.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= SERVICES ============================= -->
+<section id="services">
+  <div class="shell">
+    <div class="head rv">
+      <span class="eyebrow">Mes services</span>
+      <h2>Des solutions pour <span class="serif-accent">chaque besoin</span></h2>
+      <p class="lede">Que ce soit pour vos espaces résidentiels, locatifs (Airbnb) ou commerciaux, j'ai le service qu'il vous faut.</p>
+    </div>
+    <div class="svc-grid" id="svcGrid">
+
+      <!-- ENTRETIEN RÉGULIER -->
+      <article class="svc rv" data-market="residentiel">
+        <div class="svc-top">
+          <div class="svc-ico">🏠</div>
+          <h3>Entretien régulier</h3>
+          <div class="svc-meta"><b class="count">—</b><span>points</span></div>
+        </div>
+        <p>Le maintien d'une maison saine, semaine après semaine. Un service adapté à vos besoins spécifiques.</p>
+        <details>
+          <summary>Voir le protocole complet</summary>
+          <div class="proto">
+            <h5>🍽 Cuisine &amp; salle à manger</h5>
+            <ul>
+              <li><strong>Armoires, tablettes &amp; tiroirs</strong><span class="d">Époussetage &amp; façades</span></li>
+              <li><strong>Comptoirs &amp; dosserets</strong></li>
+              <li><strong>Robinetterie &amp; évier</strong><span class="d">Nettoyage &amp; désinfection</span></li>
+              <li><strong>Lave-vaisselle</strong><span class="d">Chargement &amp; démarrage (si vide)</span></li>
+              <li><strong>Toutes les surfaces</strong><span class="d">Époussetage</span></li>
+              <li><strong>Petits électroménagers</strong><span class="d">Grille-pain, micro-ondes, cafetière, etc.</span></li>
+              <li><strong>Hotte de cuisine</strong><span class="d">Dégraissage extérieur</span></li>
+              <li><strong>Appareils électroménagers</strong><span class="d">Extérieur (réfrigérateur, cuisinière, four, micro-ondes, lave-vaisselle, etc.)</span></li>
+              <li><strong>Table</strong></li><li><strong>Chaises</strong></li>
+              <li><strong>Poubelle</strong></li><li><strong>Bac de recyclage</strong></li>
+              <li><strong>Sols</strong><span class="d">Aspirateur &amp; lavage</span></li>
+            </ul>
+            <h5>🛁 Salle de bain(s)</h5>
+            <ul>
+              <li><strong>Miroirs, céramique &amp; surfaces chromées</strong></li>
+              <li><strong>Armoires, étagères, tablettes, comptoirs &amp; tiroirs</strong><span class="d">Époussetage &amp; façades</span></li>
+              <li><strong>Toutes les surfaces</strong><span class="d">Époussetage</span></li>
+              <li><strong>Robinetterie &amp; évier</strong><span class="d">Nettoyage &amp; désinfection</span></li>
+              <li><strong>Douche</strong></li><li><strong>Baignoire</strong></li>
+              <li><strong>Serviettes</strong><span class="d">Changement (si fournies)</span></li>
+              <li><strong>Toilette</strong><span class="d">Intérieur &amp; extérieur</span></li>
+              <li><strong>Poubelle</strong></li>
+              <li><strong>Sols</strong><span class="d">Aspirateur &amp; lavage</span></li>
+            </ul>
+            <h5>🛋 Chambre(s), salon(s) &amp; aires de séjour</h5>
+            <ul>
+              <li><strong>Toutes les surfaces</strong><span class="d">Époussetage</span></li>
+              <li><strong>Miroirs, cadres &amp; objets décoratifs</strong></li>
+              <li><strong>Interrupteurs &amp; thermostats</strong></li>
+              <li><strong>Portes &amp; poignées</strong></li>
+              <li><strong>Fenêtres</strong><span class="d">Rebords</span></li>
+              <li><strong>Grilles de ventilation</strong><span class="d">Époussetage (si accessibles)</span></li>
+              <li><strong>Calorifères &amp; plinthes</strong><span class="d">Époussetage</span></li>
+              <li><strong>Lits</strong><span class="d">Les faire</span></li>
+              <li><strong>Poubelle</strong></li>
+              <li><strong>Sols</strong><span class="d">Aspirateur &amp; lavage</span></li>
+            </ul>
+            <h5 class="x">➕ Besoins spécifiques <em>(Extras $ + taxes)</em></h5>
+            <ul>
+              <li><strong>Literie</strong><span class="d">Changement</span></li>
+              <li><strong>Lessive</strong><span class="d">Lavage, séchage &amp; pliage (sur place)</span></li>
+              <li><strong>Vaisselle</strong><span class="d">Gestion</span></li>
+              <li><strong>Surfaces hautes</strong><span class="d">Luminaires, dessus des meubles &amp; tablettes</span></li>
+              <li><strong>Armoire(s) &amp; placard(s)</strong><span class="d">Intérieur (si vide(s))</span></li>
+              <li><strong>Électroménager(s)</strong><span class="d">Intérieur</span></li>
+              <li><strong>Vitre(s) intérieure(s) &amp; cadrage(s)</strong><span class="d">Moustiquaire(s) inclus (si amovible(s) de l'intérieur)</span></li>
+              <li><strong>Portes-patio, moustiquaire(s) &amp; rails</strong><span class="d">Intérieur &amp; extérieur (sauf l'hiver)</span></li>
+              <li><strong>Murs &amp; plafonds</strong><span class="d">Lavage complet (hauteur maximale de 10′)</span></li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- GRAND MÉNAGE -->
+      <article class="svc rv" data-market="residentiel">
+        <div class="svc-top">
+          <div class="svc-ico">💎</div>
+          <h3>Grand ménage</h3>
+          <div class="svc-meta"><b class="count">—</b><span>points</span></div>
+        </div>
+        <p>Un nettoyage en profondeur pour redonner un éclat neuf à votre foyer. Idéal pour les changements de saison ou un emménagement.</p>
+        <details>
+          <summary>Voir le protocole complet</summary>
+          <div class="proto">
+            <h5>🍽 Cuisine &amp; salle à manger</h5>
+            <ul>
+              <li><strong>Armoires, tablettes &amp; tiroirs</strong><span class="d">Façades &amp; intérieurs (si vides)</span></li>
+              <li><strong>Comptoirs &amp; dosserets</strong></li>
+              <li><strong>Robinetterie &amp; évier</strong><span class="d">Détartrage &amp; désinfection</span></li>
+              <li><strong>Lave-vaisselle</strong><span class="d">Chargement &amp; démarrage (si vide)</span></li>
+              <li><strong>Toutes les surfaces</strong><span class="d">Époussetage</span></li>
+              <li><strong>Petits électroménagers</strong><span class="d">Grille-pain, micro-ondes, cafetière, etc.</span></li>
+              <li><strong>Hotte de cuisine</strong><span class="d">Dégraissage extérieur</span></li>
+              <li><strong>Appareils électroménagers</strong><span class="d">Intérieur &amp; extérieur (réfrigérateur, cuisinière, four, micro-ondes, lave-vaisselle, etc.)</span></li>
+              <li><strong>Table</strong></li><li><strong>Chaises</strong></li>
+              <li><strong>Poubelle</strong></li><li><strong>Bac de recyclage</strong></li>
+              <li><strong>Sols</strong><span class="d">Aspirateur &amp; lavage</span></li>
+            </ul>
+            <h5>🛁 Salle de bain(s)</h5>
+            <ul>
+              <li><strong>Miroirs, céramique &amp; surfaces chromées</strong></li>
+              <li><strong>Armoires, étagères, tablettes, comptoirs &amp; tiroirs</strong><span class="d">Intérieur &amp; extérieur (si vides)</span></li>
+              <li><strong>Toutes les surfaces</strong><span class="d">Époussetage</span></li>
+              <li><strong>Robinetterie &amp; évier</strong><span class="d">Détartrage &amp; désinfection</span></li>
+              <li><strong>Douche</strong></li><li><strong>Baignoire</strong></li>
+              <li><strong>Serviettes</strong><span class="d">Changement (si fournies)</span></li>
+              <li><strong>Toilette</strong><span class="d">Intérieur &amp; extérieur</span></li>
+              <li><strong>Poubelle</strong></li>
+              <li><strong>Sols</strong><span class="d">Aspirateur &amp; lavage</span></li>
+            </ul>
+            <h5>🛋 Chambre(s), salon(s) &amp; aires de séjour</h5>
+            <ul>
+              <li><strong>Toutes les surfaces</strong><span class="d">Époussetage</span></li>
+              <li><strong>Surfaces hautes</strong><span class="d">Luminaires, dessus des meubles &amp; tablettes</span></li>
+              <li><strong>Armoires &amp; placards</strong><span class="d">Intérieurs (si vides)</span></li>
+              <li><strong>Miroirs, cadres &amp; objets décoratifs</strong></li>
+              <li><strong>Interrupteurs &amp; thermostats</strong></li>
+              <li><strong>Portes, poignées &amp; cadrages</strong></li>
+              <li><strong>Moulures</strong></li>
+              <li><strong>Fenêtres</strong><span class="d">Vitres intérieures, cadrages &amp; rebords. Moustiquaires inclus (si amovibles de l'intérieur)</span></li>
+              <li><strong>Portes-patio, moustiquaire(s) &amp; rails</strong><span class="d">Intérieur &amp; extérieur (sauf l'hiver)</span></li>
+              <li><strong>Murs &amp; plafonds</strong><span class="d">Lavage complet (hauteur maximale de 10′)</span></li>
+              <li><strong>Grilles de ventilation</strong><span class="d">Époussetage (si accessibles)</span></li>
+              <li><strong>Calorifères &amp; plinthes</strong></li>
+              <li><strong>Laveuse &amp; sécheuse</strong><span class="d">Intérieur, extérieur &amp; filtre de la sécheuse</span></li>
+              <li><strong>Literie</strong><span class="d">Changement</span></li>
+              <li><strong>Lits</strong><span class="d">Les faire</span></li>
+              <li><strong>Poubelle</strong></li>
+              <li><strong>Sols</strong><span class="d">Aspirateur &amp; lavage</span></li>
+            </ul>
+            <h5 class="x">➕ Besoins spécifiques <em>(Extras $ + taxes)</em></h5>
+            <ul>
+              <li><strong>Vaisselle</strong><span class="d">Gestion</span></li>
+              <li><strong>Lessive</strong><span class="d">Lavage, séchage &amp; pliage (sur place)</span></li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- LOCATIF -->
+      <article class="svc rv" data-market="locatif">
+        <div class="svc-top">
+          <div class="svc-ico">🔑</div>
+          <h3>Entretien locatif &amp; Airbnb</h3>
+          <div class="svc-meta"><b class="count">—</b><span>points</span></div>
+        </div>
+        <p>Une expérience 5 étoiles pour vos voyageurs. Gestion clé en main pour votre propriété ou votre chalet.</p>
+        <details>
+          <summary>Voir le protocole complet</summary>
+          <div class="proto">
+            <h5>🍽 Cuisine &amp; salle à manger</h5>
+            <ul>
+              <li><strong>Armoires, tablettes &amp; tiroirs</strong><span class="d">Façades &amp; intérieurs</span></li>
+              <li><strong>Comptoirs &amp; dosserets</strong></li>
+              <li><strong>Robinetterie &amp; évier</strong><span class="d">Nettoyage &amp; désinfection</span></li>
+              <li><strong>Lave-vaisselle</strong><span class="d">Démarrage, déchargement &amp; rangement</span></li>
+              <li><strong>Toutes les surfaces</strong><span class="d">Époussetage</span></li>
+              <li><strong>Petits électroménagers</strong><span class="d">Grille-pain, micro-ondes, cafetière, etc.</span></li>
+              <li><strong>Hotte de cuisine</strong><span class="d">Dégraissage extérieur</span></li>
+              <li><strong>Appareils électroménagers</strong><span class="d">Intérieur &amp; extérieur (réfrigérateur, cuisinière, four, micro-ondes, lave-vaisselle, etc.)</span></li>
+              <li><strong>Table</strong></li><li><strong>Chaises</strong></li>
+              <li><strong>Poubelle</strong></li><li><strong>Bac de recyclage</strong></li>
+              <li><strong>Sols</strong><span class="d">Aspirateur &amp; lavage</span></li>
+            </ul>
+            <h5>🛁 Salle de bain(s)</h5>
+            <ul>
+              <li><strong>Miroirs, céramique &amp; surfaces chromées</strong></li>
+              <li><strong>Armoires, étagères, tablettes, comptoirs &amp; tiroirs</strong><span class="d">Façades &amp; intérieur</span></li>
+              <li><strong>Toutes les surfaces</strong><span class="d">Époussetage</span></li>
+              <li><strong>Robinetterie &amp; évier</strong><span class="d">Nettoyage &amp; désinfection</span></li>
+              <li><strong>Douche</strong></li><li><strong>Baignoire</strong></li>
+              <li><strong>Serviettes</strong><span class="d">Changement (si fournies)</span></li>
+              <li><strong>Toilette</strong><span class="d">Intérieur &amp; extérieur</span></li>
+              <li><strong>Poubelle</strong></li>
+              <li><strong>Sols</strong><span class="d">Aspirateur &amp; lavage</span></li>
+            </ul>
+            <h5>🛋 Chambre(s), salon(s), aires de séjour &amp; autres</h5>
+            <ul>
+              <li><strong>Inspection exhaustive</strong></li>
+              <li><strong>Toutes les surfaces</strong><span class="d">Époussetage</span></li>
+              <li><strong>Surfaces hautes</strong><span class="d">Luminaires, dessus des meubles &amp; tablettes</span></li>
+              <li><strong>Armoires &amp; placards</strong><span class="d">Intérieur &amp; extérieur</span></li>
+              <li><strong>Miroirs, cadres &amp; objets décoratifs</strong></li>
+              <li><strong>Interrupteurs &amp; thermostats</strong></li>
+              <li><strong>Portes, poignées &amp; cadrages</strong></li>
+              <li><strong>Fenêtres</strong><span class="d">Vitres intérieures, cadrages &amp; rebords</span></li>
+              <li><strong>Portes-patio, moustiquaire(s) &amp; rails</strong><span class="d">Intérieur &amp; extérieur (sauf l'hiver)</span></li>
+              <li><strong>Grilles de ventilation</strong><span class="d">Époussetage (si accessibles)</span></li>
+              <li><strong>Calorifères &amp; plinthes</strong></li>
+              <li><strong>Literie &amp; serviettes</strong><span class="d">Gestion de la lessive et mise en place</span></li>
+              <li><strong>Lits</strong><span class="d">Les faire</span></li>
+              <li><strong>Laveuse &amp; sécheuse</strong><span class="d">Intérieur, extérieur &amp; filtre de la sécheuse</span></li>
+              <li><strong>Consommables</strong><span class="d">Gestion &amp; remplissage (papier hygiénique, essuie-tout, savons, sacs de poubelle, etc.)<br><em>⚠️ Produits non fournis</em></span></li>
+              <li><strong>Poubelle</strong></li>
+              <li><strong>Sols</strong><span class="d">Aspirateur &amp; lavage</span></li>
+              <li><strong>🔥 BBQ</strong><span class="d">Essuyage extérieur, brossage des grilles, vidange du tiroir à graisses, vérification &amp; changement de la bonbonne de propane (si fournie)</span></li>
+            </ul>
+            <h5 class="x">💧 Option SPA</h5>
+            <ul>
+              <li><strong>Entretien de base</strong><span class="d">Filtre, ajout de chlore, ligne d'eau, appuie-têtes, couvercle (intérieur &amp; extérieur) &amp; appoint d'eau<br><em>⚠️ Produits non fournis</em></span></li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- COMMERCIAL -->
+      <article class="svc rv" data-market="commercial">
+        <div class="svc-top">
+          <div class="svc-ico">🏢</div>
+          <h3>Entretien commercial &amp; bureaux</h3>
+          <div class="svc-meta"><b class="count">—</b><span>points</span></div>
+        </div>
+        <p>Un entretien complet de vos espaces de travail pour un environnement propre, sain et accueillant, autant pour vos employés que pour votre clientèle.</p>
+        <details>
+          <summary>Voir le protocole complet</summary>
+          <div class="proto">
+            <h5>🍽 Cuisine &amp; salle à manger</h5>
+            <ul>
+              <li><strong>Armoires, tablettes &amp; tiroirs</strong><span class="d">Époussetage &amp; façades</span></li>
+              <li><strong>Comptoirs &amp; dosserets</strong></li>
+              <li><strong>Robinetterie &amp; évier</strong><span class="d">Nettoyage &amp; désinfection</span></li>
+              <li><strong>Lave-vaisselle</strong><span class="d">Chargement &amp; démarrage (si vide)</span></li>
+              <li><strong>Toutes les surfaces</strong><span class="d">Époussetage</span></li>
+              <li><strong>Petits électroménagers</strong><span class="d">Grille-pain, micro-ondes, cafetière, etc.</span></li>
+              <li><strong>Hotte de cuisine</strong><span class="d">Dégraissage extérieur</span></li>
+              <li><strong>Appareils électroménagers</strong><span class="d">Extérieur (réfrigérateur, cuisinière, four, micro-ondes, lave-vaisselle, etc.)</span></li>
+              <li><strong>Tables</strong></li><li><strong>Chaises</strong></li>
+              <li><strong>Poubelle</strong></li><li><strong>Bac de recyclage</strong></li>
+              <li><strong>Sols</strong><span class="d">Aspirateur &amp; lavage</span></li>
+            </ul>
+            <h5>🛁 Salle de bain(s)</h5>
+            <ul>
+              <li><strong>Miroirs, céramique &amp; surfaces chromées</strong></li>
+              <li><strong>Armoires, étagères, tablettes, comptoirs &amp; tiroirs</strong><span class="d">Époussetage &amp; façades</span></li>
+              <li><strong>Toutes les surfaces</strong><span class="d">Époussetage</span></li>
+              <li><strong>Robinetterie &amp; évier</strong><span class="d">Nettoyage &amp; désinfection</span></li>
+              <li><strong>Douches</strong></li>
+              <li><strong>Serviettes</strong><span class="d">Changement (si fournies)</span></li>
+              <li><strong>Toilettes</strong><span class="d">Intérieur &amp; extérieur</span></li>
+              <li><strong>Poubelle</strong></li>
+              <li><strong>Sols</strong><span class="d">Aspirateur &amp; lavage</span></li>
+            </ul>
+            <h5>🛋 Bureaux, salle d'attente, salle de conférence &amp; aire(s) commune(s)</h5>
+            <ul>
+              <li><strong>Tables</strong></li><li><strong>Chaises</strong></li><li><strong>Fauteuils</strong></li>
+              <li><strong>Toutes les surfaces</strong><span class="d">Époussetage</span></li>
+              <li><strong>Miroirs, cadres &amp; objets décoratifs</strong></li>
+              <li><strong>Interrupteurs &amp; thermostats</strong></li>
+              <li><strong>Portes &amp; poignées</strong></li>
+              <li><strong>Fenêtres</strong><span class="d">Rebords</span></li>
+              <li><strong>Grilles de ventilation</strong><span class="d">Époussetage (si accessibles)</span></li>
+              <li><strong>Calorifères &amp; plinthes</strong><span class="d">Époussetage</span></li>
+              <li><strong>Consommables</strong><span class="d">Gestion &amp; remplissage (papier hygiénique, papier brun, savons, sacs de poubelle, etc.)<br><em>⚠️ Produits non fournis</em></span></li>
+              <li><strong>Poubelles</strong></li>
+              <li><strong>Sols</strong><span class="d">Aspirateur &amp; lavage</span></li>
+            </ul>
+            <h5 class="x">➕ Besoins spécifiques <em>(Extras $ + taxes)</em></h5>
+            <ul>
+              <li><strong>Surfaces hautes</strong><span class="d">Luminaires, dessus des meubles &amp; tablettes</span></li>
+              <li><strong>Armoire(s) &amp; placard(s)</strong><span class="d">Intérieur (si vide(s))</span></li>
+              <li><strong>Électroménager(s)</strong><span class="d">Intérieur</span></li>
+              <li><strong>Vitre(s) intérieure(s) &amp; cadrage(s)</strong><span class="d">Moustiquaire(s) inclus (si amovible(s) de l'intérieur)</span></li>
+              <li><strong>Murs &amp; plafonds</strong><span class="d">Lavage complet (hauteur maximale de 10′)</span></li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+    </div>
+  </div>
+</section>
+<!-- ============================= POURQUOI ============================= -->
+<section class="why" id="pourquoi">
+  <div class="shell">
+    <div class="head mid rv">
+      <span class="eyebrow plain">Pourquoi me choisir</span>
+      <h2>Ce qui fait la <span style="color:var(--mint);font-style:italic">différence</span></h2>
+      <p class="lede" style="margin:0 auto">Une rigueur clinique alliée à un service professionnel, assuré et écoresponsable. Profitez d'une tranquillité d'esprit totale pour votre foyer, votre propriété locative ou votre commerce.</p>
+    </div>
+    <div class="why-grid">
+      <div class="feat rv"><div class="fi">🩺</div><h4>Propreté de grade clinique</h4><p>La minutie et les standards de désinfection des milieux critiques, appliqués à chacun de vos espaces — résidentiel, locatif ou commercial.</p></div>
+      <div class="feat rv"><div class="fi">🌱</div><h4>Sain pour la planète</h4><p>Des produits québécois efficaces, véganes et biodégradables, sans danger pour vos fosses septiques.</p></div>
+      <div class="feat rv"><div class="fi">🐾</div><h4>Sécuritaire pour tous</h4><p>Sans résidu toxique : un environnement sain pour vos proches, vos animaux, vos employés et votre clientèle.</p></div>
+      <div class="feat rv"><div class="fi">⏱️</div><h4>Service professionnel</h4><p>Ponctualité, discrétion et résultats constants, visite après visite.</p></div>
+      <div class="feat rv"><div class="fi">🏠</div><h4>Services sur mesure</h4><p>Que ce soit pour votre résidence, votre location ou votre commerce, j'adapte mon expertise à vos besoins spécifiques.</p></div>
+      <div class="feat rv"><div class="fi">🚨</div><h4>Disponible 24/7 pour les urgences locatives</h4><p>Un imprévu&nbsp;? Je reçois vos urgences en tout temps et je m'organise pour intervenir rapidement et remettre votre propriété en parfait état.</p></div>
+      <div class="feat rv"><div class="fi">💼</div><h4>Entreprise enregistrée &amp; assurée</h4><p>Confiez-moi vos espaces en toute confiance. Mon entreprise est en règle, avec une assurance responsabilité civile de 2&nbsp;M$ pour protéger vos biens.</p></div>
+      <div class="feat rv"><div class="fi">📄</div><h4>Facturation en règle</h4><p>Pour vos crédits d'impôt, votre comptabilité et vos déductions fiscales.</p></div>
+      <div class="feat rv"><div class="fi">🤝🏼</div><h4>Estimation gratuite</h4><p>Obtenez une estimation sans frais et sans engagement pour planifier votre entretien.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= RÉALISATIONS ============================= -->
+<section id="realisations">
+  <div class="shell">
+    <div class="gal-head rv">
+      <span class="chipcat">🏠 Entretien résidentiel</span>
+      <div class="gal-nav">
+        <button class="icon-btn" data-rail="railA" data-dir="-1" aria-label="Photos précédentes">‹</button>
+        <button class="icon-btn" data-rail="railA" data-dir="1" aria-label="Photos suivantes">›</button>
+      </div>
+    </div>
+    <div class="rail rv" id="railA">
+      <img class="shot" src="images/IMG_0191.jpeg" alt="Salle de bain nettoyée" loading="lazy">
+      <img class="shot" src="images/IMG_0192.jpeg" alt="Gros plan bain" loading="lazy">
+      <img class="shot" src="images/IMG_0201.jpeg" alt="Toilette nettoyée" loading="lazy">
+      <img class="shot" src="images/lavabo.jpg" alt="Lavabo nettoyé" loading="lazy">
+      <img class="shot" src="images/cuisine.jpeg" alt="Cuisine nettoyée" loading="lazy">
+      <img class="shot" src="images/fenetre-lit.jpg" alt="Fenêtre et chambre" loading="lazy">
+      <img class="shot" src="images/lit.jpeg" alt="Lit fait" loading="lazy">
+    </div>
+    <div class="dots" id="dotsA"></div>
+  </div>
+</section>
+
+<!-- ============================= CHALET ============================= -->
+<section id="chalet" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="shell">
+    <div class="gal-head rv">
+      <span class="chipcat">🔑 Entretien locatif &amp; Airbnb</span>
+      <div class="gal-nav">
+        <button class="icon-btn" data-rail="railB" data-dir="-1" aria-label="Photos précédentes">‹</button>
+        <button class="icon-btn" data-rail="railB" data-dir="1" aria-label="Photos suivantes">›</button>
+      </div>
+    </div>
+    <div class="rail rv" id="railB">
+      <img class="shot" src="images/chalet-01.jpg" alt="Chalet Le Raton — façade extérieure en forêt" loading="lazy">
+      <img class="shot" src="images/chalet-02.jpg" alt="Chalet Le Raton — cuisine équipée" loading="lazy">
+      <img class="shot" src="images/chalet-03.jpg" alt="Chalet Le Raton — îlot de cuisine et aire de vie" loading="lazy">
+      <img class="shot" src="images/chalet-04.jpg" alt="Chalet Le Raton — salle à manger lumineuse" loading="lazy">
+      <img class="shot" src="images/chalet-05.jpg" alt="Chalet Le Raton — véranda grillagée" loading="lazy">
+      <img class="shot" src="images/chalet-06.jpg" alt="Chalet Le Raton — salon" loading="lazy">
+      <img class="shot" src="images/chalet-07.jpg" alt="Chalet Le Raton — salon avec sectionnel" loading="lazy">
+      <img class="shot" src="images/chalet-08.jpg" alt="Chalet Le Raton — salle de jeux avec baby-foot" loading="lazy">
+      <img class="shot" src="images/chalet-09.jpg" alt="Chalet Le Raton — chambre" loading="lazy">
+      <img class="shot" src="images/chalet-10.jpg" alt="Chalet Le Raton — chambre principale" loading="lazy">
+      <img class="shot" src="images/chalet-11.jpg" alt="Chalet Le Raton — chambre avec lits superposés" loading="lazy">
+      <img class="shot" src="images/chalet-12.jpg" alt="Chalet Le Raton — salle de bain" loading="lazy">
+      <img class="shot" src="images/chalet-13.jpg" alt="Chalet Le Raton — baignoire et douche" loading="lazy">
+      <img class="shot" src="images/chalet-14.jpg" alt="Chalet Le Raton — foyer extérieur en forêt" loading="lazy">
+      <img class="shot" src="images/chalet-16.jpg" alt="Chalet Le Raton — quai avec chaises face au lac" loading="lazy">
+      <img class="shot" src="images/chalet-15.jpg" alt="Chalet Le Raton — table de pique-nique extérieure" loading="lazy">
+    </div>
+    <div class="dots" id="dotsB"></div>
+    <div class="chalet-note rv">
+      <a href="https://fr.airbnb.ca/rooms/1389273521823227804?viralityEntryPoint=154&amp;s=76&amp;adults=1&amp;guests=1" target="_blank" rel="noopener">Chalet Le Raton <span aria-hidden="true">↗</span></a>
+      <p>Découvrez ce magnifique chalet en pleine nature, prêt à accueillir ses prochains invités dans un décor impeccable&nbsp;!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= AVIS ============================= -->
+<section id="avis">
+  <div class="shell">
+    <div class="head rv">
+      <span class="eyebrow">Témoignages</span>
+      <h2>Votre satisfaction, <span class="serif-accent">ma plus belle récompense</span></h2>
+    </div>
+    <div class="rev-filters rv" role="group" aria-label="Filtrer les avis par source">
+      <button class="fbtn" data-src="all" aria-pressed="true">Tous les avis</button>
+      <button class="fbtn" data-src="google" aria-pressed="false">Google</button>
+      <button class="fbtn" data-src="facebook" aria-pressed="false">Facebook</button>
+    </div>
+    <div class="rev-grid" id="revGrid">
+      <article class="rev rv" data-src="google">
+        <div class="rev-top"><span class="av">K</span><b>Katherine L.</b>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-label="Google"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+        <div class="stars">★★★★★</div>
+        <p>Catherine est une personne attentionnée aux détails, efficace et surtout de confiance ! Je vous la recommande.</p>
+      </article>
+      <article class="rev rv" data-src="google">
+        <div class="rev-top"><span class="av">L</span><b>Loryanne L.</b>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-label="Google"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+        <div class="stars">★★★★★</div>
+        <p>Personne minutieuse, ne tourne pas les coins ronds ! Elle s'applique dans son travail. Maison très propre même avec nos animaux !</p>
+      </article>
+      <article class="rev rv" data-src="google">
+        <div class="rev-top"><span class="av">C</span><b>Claudel P.</b>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-label="Google"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+        <div class="stars">★★★★★</div>
+        <p style="color:var(--muted);font-style:italic">Note 5 étoiles laissée sur Google, sans commentaire.</p>
+      </article>
+      <article class="rev rv" data-src="autre">
+        <div class="rev-top"><span class="av">I</span><b>Inna I.</b><span class="em">💬</span></div>
+        <p>Merci beaucoup Catherine pour votre travail, vous êtes super ! Vous êtes très attentive aux détails et j'aime ça.</p>
+      </article>
+      <article class="rev rv" data-src="facebook">
+        <div class="rev-top"><span class="av">J</span><b>Julien D.</b>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-label="Facebook"><path fill="#1877F2" d="M24 12c0-6.63-5.37-12-12-12S0 5.37 0 12c0 5.99 4.39 10.95 10.13 11.85v-8.38H7.08V12h3.05V9.41c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.93-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38C19.61 22.95 24 17.99 24 12z"/></svg></div>
+        <p>Service impeccable ! Catherine est tellement adorable. Je recommande !!</p>
+      </article>
+      <article class="rev rv" data-src="facebook">
+        <div class="rev-top"><span class="av">R</span><b>Rosalie L.</b>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-label="Facebook"><path fill="#1877F2" d="M24 12c0-6.63-5.37-12-12-12S0 5.37 0 12c0 5.99 4.39 10.95 10.13 11.85v-8.38H7.08V12h3.05V9.41c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.93-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38C19.61 22.95 24 17.99 24 12z"/></svg></div>
+        <p>Catherine est tellement minutieuse et attentionnée envers ses clients ce qui fait d'elle la meilleure dans son domaine. Je recommande à tout le monde.</p>
+      </article>
+      <article class="rev rv" data-src="facebook">
+        <div class="rev-top"><span class="av">A</span><b>Annie C. R.</b>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-label="Facebook"><path fill="#1877F2" d="M24 12c0-6.63-5.37-12-12-12S0 5.37 0 12c0 5.99 4.39 10.95 10.13 11.85v-8.38H7.08V12h3.05V9.41c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.93-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38C19.61 22.95 24 17.99 24 12z"/></svg></div>
+        <p>Catherine travail très bien elle est minutieuse et attentionné et à l'écoute des besoins.</p>
+      </article>
+      <article class="rev rv" data-src="facebook">
+        <div class="rev-top"><span class="av">M</span><b>Marie Lyne L.</b>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-label="Facebook"><path fill="#1877F2" d="M24 12c0-6.63-5.37-12-12-12S0 5.37 0 12c0 5.99 4.39 10.95 10.13 11.85v-8.38H7.08V12h3.05V9.41c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.93-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38C19.61 22.95 24 17.99 24 12z"/></svg></div>
+        <p>Quand on parle d'une « perle », et bien Catherine en est une vraie ! Quelle personne exceptionnelle ! Grande dévotion à son travail et à faire en sorte que tout le monde soit satisfait/content/heureux !</p>
+      </article>
+      <article class="rev rv" data-src="facebook">
+        <div class="rev-top"><span class="av">N</span><b>Natacha L.</b>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-label="Facebook"><path fill="#1877F2" d="M24 12c0-6.63-5.37-12-12-12S0 5.37 0 12c0 5.99 4.39 10.95 10.13 11.85v-8.38H7.08V12h3.05V9.41c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.93-1.95 1.87V12h3.32l-.53 3.47h-2.79v8.38C19.61 22.95 24 17.99 24 12z"/></svg></div>
+        <p>Catherine est une personne très minutieuse et très attentionné.</p>
+      </article>
+    </div>
+    <div style="text-align:center;margin-top:2.4rem" class="rv">
+      <p style="color:var(--muted);margin-bottom:1rem">Vous avez aimé mon travail&nbsp;? N'hésitez pas à partager votre expérience&nbsp;!</p>
+      <a href="https://www.google.com/search?q=Entretien+m%C3%A9nager+Vert+%26+Net&amp;kgmid=/g/11nbzjp8j8" target="_blank" rel="noopener" class="btn btn-solid">Laisser un avis Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= SECTEURS ============================= -->
+<section id="secteurs" style="padding-bottom:0">
+  <div class="zone">
+    <div class="zone-in">
+      <span class="eyebrow plain rv">📍 Laurentides &amp; Lanaudière</span>
+      <h2 class="rv" style="margin:.8rem 0 0">Secteurs desservis</h2>
+      <div class="chips rv">
+        <span>Saint-Hippolyte</span><span>Saint-Calixte</span><span>Chertsey</span>
+        <span>Sainte-Julienne</span><span>Saint-Esprit</span>
+        <span>Saint-Lin-Laurentides</span><span>Sainte-Sophie</span>
+      </div>
+      <div class="checker rv">
+        <form class="checker-in" id="zoneForm">
+          <label for="zoneIn" class="sr">Entrez votre municipalité</label>
+          <input id="zoneIn" type="text" placeholder="Votre municipalité…" autocomplete="address-level2">
+          <button type="submit" class="btn btn-light btn-sm">Vérifier</button>
+        </form>
+        <p class="checker-out" id="zoneOut" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= CONTACT ============================= -->
+<section id="contact">
+  <div class="shell">
+    <div class="head rv">
+      <span class="eyebrow">Contactez-moi</span>
+      <h2>Demandez votre <span class="serif-accent">estimation gratuite</span></h2>
+      <p class="lede">N'hésitez pas à me contacter pour obtenir une estimation sans frais. Il me fera plaisir de répondre à toutes vos questions&nbsp;!</p>
+    </div>
+    <div class="ct-grid">
+      <div class="rv">
+        <a class="ct-item" href="tel:4508218141">
+          <span class="ct-ico">📞</span><span><small>Téléphone</small><b>(450) 821-8141</b></span>
+        </a>
+        <a class="ct-item" href="mailto:entretienmenagervertetnet@gmail.com">
+          <span class="ct-ico">✉️</span><span><small>Courriel</small><b>entretienmenagervertetnet@gmail.com</b></span>
+        </a>
+        <a class="ct-item" href="https://www.facebook.com/entretienvertetnet" target="_blank" rel="noopener">
+          <span class="ct-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.07C24 5.44 18.63.07 12 .07S0 5.44 0 12.07c0 5.99 4.39 10.95 10.13 11.85v-8.39H7.08v-3.46h3.05V9.43c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.24 2.69.24v2.95h-1.5c-1.49 0-1.96.93-1.96 1.87v2.25h3.33l-.53 3.46h-2.8v8.39C19.61 23.02 24 18.06 24 12.07z"/></svg></span>
+          <span><small>Facebook</small><b>Entretien ménager Vert &amp; Net</b></span>
+        </a>
+        <a class="ct-item" href="https://m.me/entretienvertetnet" target="_blank" rel="noopener">
+          <span class="ct-ico">💬</span><span><small>Messenger</small><b>Écrivez-moi directement</b></span>
+        </a>
+
+        <!-- Assistant -->
+        <div class="panel" style="margin-top:1.4rem">
+          <span class="eyebrow plain" style="margin-bottom:.5rem;display:block">Assistant de demande</span>
+          <h3 style="margin-bottom:1rem">Préparez votre message en 30 secondes</h3>
+          <div class="wiz-steps"><i class="on"></i><i></i><i></i></div>
+
+          <div class="wiz-panel on" data-step="1">
+            <p class="wiz-q">Étape 1 — Votre propriété</p>
+            <div class="wiz-opts">
+              <button type="button" class="opt" data-k="type" data-v="Résidence principale">🏠 Ma résidence<small>Maison, condo, chalet personnel</small></button>
+              <button type="button" class="opt" data-k="type" data-v="Propriété locative / Airbnb">🔑 Ma propriété locative<small>Airbnb, chalet locatif, entre-locations</small></button>
+              <button type="button" class="opt" data-k="type" data-v="Commerce ou bureaux">🏢 Mon commerce<small>Bureaux, local commercial</small></button>
+            </div>
+          </div>
+
+          <div class="wiz-panel" data-step="2">
+            <p class="wiz-q">Étape 2 — Le service souhaité</p>
+            <div class="wiz-opts" id="wizServices"></div>
+            <div class="wiz-row"><button type="button" class="btn btn-line btn-sm" data-back="1">‹ Retour</button></div>
+          </div>
+
+          <div class="wiz-panel" data-step="3">
+            <p class="wiz-q">Étape 3 — Quelques détails</p>
+            <div class="fg">
+              <label for="wizCity">Votre municipalité</label>
+              <input type="text" id="wizCity" placeholder="Ex. : Saint-Hippolyte">
+            </div>
+            <div class="fg-2">
+              <div class="fg"><label for="wizSize">Grandeur</label>
+                <select id="wizSize">
+                  <option value="">— Choisir —</option>
+                  <option>1 à 2 chambres</option><option>3 à 4 chambres</option>
+                  <option>5 chambres et plus</option><option>Local commercial</option>
+                </select>
+              </div>
+              <div class="fg"><label for="wizFreq">Fréquence</label>
+                <select id="wizFreq">
+                  <option value="">— Choisir —</option>
+                  <option>Une seule fois</option><option>Aux semaines</option>
+                  <option>Aux 2 semaines</option><option>Une fois par mois</option>
+                  <option>Entre chaque location</option>
+                </select>
+              </div>
+            </div>
+            <div class="recap" id="wizRecap"><b>Votre demande</b><p id="wizText">—</p></div>
+            <div class="wiz-row">
+              <button type="button" class="btn btn-solid btn-sm" id="wizApply">Reporter dans le formulaire ›</button>
+              <button type="button" class="btn btn-line btn-sm" data-back="2">‹ Retour</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire -->
+      <div class="panel rv">
+        <h3 style="margin-bottom:1rem">Parlez-moi de vos besoins</h3>
+        <p class="notice"><span class="ni">⏳</span><span>Mon horaire est présentement complet et je ne suis pas en mesure de prendre de nouveaux clients pour le moment, peu importe le type de service. N'hésitez pas à revenir consulter mon site plus tard pour connaître ma disponibilité.</span></p>
+        <form id="ctForm" action="https://formspree.io/f/xykblvqd" method="POST">
+          <input type="hidden" name="_subject" value="Nouvelle demande d'estimation - Vert &amp; Net">
+          <div class="fg-2">
+            <div class="fg"><label for="name">Nom complet</label>
+              <input type="text" id="name" name="name" required placeholder="Votre nom"></div>
+            <div class="fg"><label for="phone">Téléphone</label>
+              <input type="tel" id="phone" name="phone" placeholder="(450) 000-0000"></div>
+          </div>
+          <div class="fg"><label for="email">Courriel</label>
+            <input type="email" id="email" name="email" required placeholder="votre@courriel.com"></div>
+          <div class="fg"><label for="service">Type de service</label>
+            <select id="service" name="service">
+              <option value="">Sélectionnez un service</option>
+              <option>Entretien régulier</option>
+              <option>Grand ménage</option>
+              <option>Entretien locatif &amp; Airbnb</option>
+              <option>Entretien commercial &amp; bureaux</option>
+            </select></div>
+          <div class="fg"><label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Décrivez vos besoins…"></textarea></div>
+          <button type="submit" class="btn btn-solid" style="width:100%">Envoyer la demande</button>
+          <p class="fstatus" id="fstatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FAQ ============================= -->
+<section id="faq" style="background:var(--paper);border-top:1px solid var(--line)">
+  <div class="shell">
+    <div class="head mid rv">
+      <span class="eyebrow plain">Questions fréquentes</span>
+      <h2>Bon à <span class="serif-accent">savoir</span></h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>Quels produits utilisez-vous&nbsp;?</summary><div class="a">Des produits québécois efficaces, véganes et biodégradables, sans danger pour vos fosses septiques. Ils ne laissent aucun résidu toxique.</div></details>
+      <details><summary>Est-ce sécuritaire pour mes enfants et mes animaux&nbsp;?</summary><div class="a">Oui. C'est le cœur de ma démarche : un environnement sain pour vos proches, vos animaux, vos employés et votre clientèle, sans résidu toxique.</div></details>
+      <details><summary>Êtes-vous assurée&nbsp;?</summary><div class="a">Mon entreprise est enregistrée et assurée, avec une assurance responsabilité civile de 2&nbsp;M$ pour protéger vos biens.</div></details>
+      <details><summary>Fournissez-vous les consommables&nbsp;?</summary><div class="a">Pour les services locatifs et commerciaux, je gère et remplis vos consommables (papier hygiénique, essuie-tout, savons, sacs de poubelle, etc.), mais ces produits ne sont pas fournis&nbsp;: ils doivent être disponibles sur place.</div></details>
+      <details><summary>Recevez-vous les urgences&nbsp;?</summary><div class="a">Oui, 24/7 pour les urgences locatives. Un imprévu&nbsp;? Je reçois vos urgences en tout temps et je m'organise pour intervenir rapidement et remettre votre propriété en parfait état.</div></details>
+      <details><summary>Est-ce que je reçois une facture&nbsp;?</summary><div class="a">Oui, une facturation en règle, pour vos crédits d'impôt, votre comptabilité et vos déductions fiscales.</div></details>
+      <details><summary>Acceptez-vous de nouveaux clients en ce moment&nbsp;?</summary><div class="a">Mon horaire est présentement complet, peu importe le type de service. N'hésitez pas à revenir consulter mon site plus tard pour connaître ma disponibilité.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FOOTER ============================= -->
+<footer>
+  <div class="shell">
+    <div class="f-grid">
+      <div>
+        <div class="f-brand"><img src="images/IMG_0283.jpeg" alt=""><b>Entretien ménager Vert &amp; Net</b></div>
+        <p class="f-slogan">« Faire briller sans polluer »</p>
+      </div>
+      <div>
+        <h5>Navigation</h5>
+        <nav>
+          <a href="#a-propos">À propos</a><a href="#services">Services</a>
+          <a href="#realisations">Réalisations</a><a href="#avis">Avis</a>
+          <a href="#faq">Questions fréquentes</a>
+        </nav>
+      </div>
+      <div>
+        <h5>Me joindre</h5>
+        <nav>
+          <a href="tel:4508218141">(450) 821-8141</a>
+          <a href="mailto:entretienmenagervertetnet@gmail.com">Courriel</a>
+          <a href="https://www.facebook.com/entretienvertetnet" target="_blank" rel="noopener">Facebook</a>
+        </nav>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Entretien ménager Vert &amp; Net · Laurentides &amp; Lanaudière</span>
+      <span>Saint-Hippolyte · Chertsey · Sainte-Julienne</span>
+    </div>
+  </div>
+</footer>
+
+<div class="fab">
+  <a class="msg" href="https://m.me/entretienvertetnet" target="_blank" rel="noopener" aria-label="Messenger">💬</a>
+  <a href="tel:4508218141" aria-label="Appeler">📞</a>
+</div>
+
+<div class="lbox" id="lbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <button class="lbox-close" id="lbClose" aria-label="Fermer">✕</button>
+  <button class="lbox-nav p" id="lbPrev" aria-label="Photo précédente">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lbox-nav n" id="lbNext" aria-label="Photo suivante">›</button>
+  <p class="lbox-cap" id="lbCap"></p>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* ---------- Thème ---------- */
+  var root=document.documentElement, tBtn=$('#themeBtn');
+  try{ var saved=localStorage.getItem('vn-theme'); if(saved) root.setAttribute('data-theme',saved); }catch(e){}
+  tBtn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){ cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light'; }
+    var next = cur==='dark' ? 'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{ localStorage.setItem('vn-theme',next); }catch(e){}
+  });
+
+  /* ---------- Menu mobile ---------- */
+  var nav=$('#nav'), burger=$('#burger');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  $$('#navlinks a').forEach(function(a){
+    a.addEventListener('click',function(){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+  });
+
+  /* ---------- Reveal ---------- */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12,rootMargin:'0px 0px -40px'});
+  $$('.rv').forEach(function(el,i){ el.style.transitionDelay=(Math.min(i,6)*45)+'ms'; io.observe(el); });
+
+  /* ---------- Scrollspy ---------- */
+  var secs=$$('section[id], header[id]');
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var id=e.target.id;
+      $$('#navlinks a').forEach(function(a){
+        a.classList.toggle('on', a.getAttribute('href')==='#'+id);
+      });
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){ spy.observe(s); });
+
+  /* ---------- Compteur de points (calculé sur le vrai contenu) ---------- */
+  $$('.svc').forEach(function(card){
+    var n=$$('.proto li',card).length;
+    var b=$('.count',card); if(b) b.textContent=n;
+  });
+
+  /* ---------- Filtre par marché ---------- */
+  $$('.mbtn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var m=btn.dataset.market;
+      $$('.mbtn').forEach(function(b){ b.setAttribute('aria-pressed', b===btn?'true':'false'); });
+      $$('.svc').forEach(function(card){
+        card.classList.toggle('hide', m!=='all' && card.dataset.market!==m);
+      });
+    });
+  });
+
+  /* ---------- Carrousels ---------- */
+  function setupRail(railId,dotsId){
+    var rail=$('#'+railId), dots=$('#'+dotsId);
+    if(!rail) return;
+    var items=$$('.shot',rail);
+    items.forEach(function(_,i){
+      var b=document.createElement('button');
+      b.type='button'; b.setAttribute('aria-label','Photo '+(i+1));
+      b.addEventListener('click',function(){ go(i); });
+      dots.appendChild(b);
+    });
+    function go(i){
+      var it=items[i]; if(!it) return;
+      rail.scrollTo({left: it.offsetLeft - (rail.clientWidth-it.offsetWidth)/2, behavior:'smooth'});
+    }
+    function sync(){
+      var mid=rail.scrollLeft+rail.clientWidth/2, best=0, dist=1e9;
+      items.forEach(function(it,i){
+        var c=it.offsetLeft+it.offsetWidth/2, d=Math.abs(c-mid);
+        if(d<dist){dist=d;best=i;}
+      });
+      $$('button',dots).forEach(function(b,i){ b.classList.toggle('on',i===best); });
+      return best;
+    }
+    rail.addEventListener('scroll',function(){ clearTimeout(rail._t); rail._t=setTimeout(sync,90); },{passive:true});
+    sync();
+    rail._go=go; rail._cur=sync;
+  }
+  setupRail('railA','dotsA'); setupRail('railB','dotsB');
+  $$('[data-rail]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var rail=$('#'+btn.dataset.rail); if(!rail||!rail._go) return;
+      var items=$$('.shot',rail), i=rail._cur()+parseInt(btn.dataset.dir,10);
+      if(i<0) i=items.length-1; if(i>=items.length) i=0;
+      rail._go(i);
+    });
+  });
+
+  /* ---------- Lightbox ---------- */
+  var lb=$('#lbox'), lbImg=$('#lbImg'), lbCap=$('#lbCap'), gal=[], gi=0;
+  function open(list,i){
+    gal=list; gi=i; show();
+    lb.classList.add('on'); document.body.style.overflow='hidden';
+  }
+  function show(){
+    var im=gal[gi]; if(!im) return;
+    lbImg.src=im.src; lbImg.alt=im.alt||''; lbCap.textContent=(gi+1)+' / '+gal.length+' — '+(im.alt||'');
+  }
+  function close(){ lb.classList.remove('on'); document.body.style.overflow=''; }
+  function step(d){ gi=(gi+d+gal.length)%gal.length; show(); }
+  $$('.rail').forEach(function(rail){
+    var list=$$('.shot',rail);
+    list.forEach(function(im,i){
+      im.addEventListener('click',function(){ open(list,i); });
+    });
+  });
+  $('#lbClose').addEventListener('click',close);
+  $('#lbPrev').addEventListener('click',function(){step(-1)});
+  $('#lbNext').addEventListener('click',function(){step(1)});
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key==='Escape') close();
+    if(e.key==='ArrowLeft') step(-1);
+    if(e.key==='ArrowRight') step(1);
+  });
+
+  /* ---------- Filtre avis ---------- */
+  $$('.fbtn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var s=btn.dataset.src;
+      $$('.fbtn').forEach(function(b){ b.setAttribute('aria-pressed', b===btn?'true':'false'); });
+      $$('.rev').forEach(function(c){
+        c.classList.toggle('hide', s!=='all' && c.dataset.src!==s);
+      });
+    });
+  });
+
+  /* ---------- Vérificateur de secteur ---------- */
+  var ZONES=['Saint-Hippolyte','Saint-Calixte','Chertsey','Sainte-Julienne','Saint-Esprit','Saint-Lin-Laurentides','Sainte-Sophie'];
+  function norm(s){
+    return (s||'').toLowerCase()
+      .normalize('NFD').replace(/[̀-ͯ]/g,'')   // retire les accents
+      .replace(/\bste?s?\b\.?/g,'saint')                 // st / st. / ste -> saint
+      .replace(/\bsainte\b/g,'saint')                    // sainte -> saint
+      .replace(/[^a-z0-9]/g,'');
+  }
+  $('#zoneForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=$('#zoneIn').value.trim(), out=$('#zoneOut');
+    if(!v){ out.className='checker-out'; out.textContent=''; return; }
+    var n=norm(v);
+    var hit=ZONES.find(function(z){ var zn=norm(z); return zn===n || zn.indexOf(n)===0 || n.indexOf(zn)===0; });
+    if(hit){ out.className='checker-out ok'; out.textContent='✓ Oui, je dessers '+hit+'.'; }
+    else{ out.className='checker-out no'; out.textContent='Ce secteur n\'est pas dans ma zone habituelle — écrivez-moi, on regardera ensemble.'; }
+  });
+
+  /* ---------- Assistant ---------- */
+  var SERVICES={
+    'Résidence principale':[
+      ['Entretien régulier','Semaine après semaine'],
+      ['Grand ménage','En profondeur, saison ou emménagement']
+    ],
+    'Propriété locative / Airbnb':[['Entretien locatif & Airbnb','Clé en main entre les séjours']],
+    'Commerce ou bureaux':[['Entretien commercial & bureaux','Bureaux et espaces de travail']]
+  };
+  var pick={};
+  function goStep(n){
+    $$('.wiz-panel').forEach(function(p){ p.classList.toggle('on', p.dataset.step===String(n)); });
+    $$('.wiz-steps i').forEach(function(i,k){ i.classList.toggle('on', k<n); });
+  }
+  function recap(){
+    var t=[];
+    if(pick.type) t.push(pick.type);
+    if(pick.service) t.push('service souhaité : '+pick.service);
+    var city=$('#wizCity').value.trim(), size=$('#wizSize').value, freq=$('#wizFreq').value;
+    if(city) t.push('à '+city);
+    if(size) t.push(size);
+    if(freq) t.push('fréquence : '+freq.toLowerCase());
+    $('#wizText').textContent = t.length ? t.join(' · ') : '—';
+  }
+  $$('.opt[data-k="type"]').forEach(function(b){
+    b.addEventListener('click',function(){
+      $$('.opt[data-k="type"]').forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      pick.type=b.dataset.v; pick.service=null;
+      var box=$('#wizServices'); box.innerHTML='';
+      (SERVICES[pick.type]||[]).forEach(function(pair){
+        var el=document.createElement('button');
+        el.type='button'; el.className='opt';
+        el.innerHTML=pair[0].replace('&','&amp;')+'<small>'+pair[1]+'</small>';
+        el.addEventListener('click',function(){
+          $$('.opt',box).forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+          el.setAttribute('aria-pressed','true');
+          pick.service=pair[0]; recap(); goStep(3);
+        });
+        box.appendChild(el);
+      });
+      recap(); goStep(2);
+    });
+  });
+  $$('[data-back]').forEach(function(b){
+    b.addEventListener('click',function(){ goStep(parseInt(b.dataset.back,10)); });
+  });
+  ['wizCity','wizSize','wizFreq'].forEach(function(id){
+    var el=$('#'+id); if(el) el.addEventListener('input',recap);
+  });
+  $('#wizApply').addEventListener('click',function(){
+    if(pick.service){
+      var sel=$('#service');
+      $$('option',sel).forEach(function(o){
+        if(o.textContent.trim()===pick.service.replace('&','&').trim()) sel.value=o.value||o.textContent;
+      });
+    }
+    var city=$('#wizCity').value.trim(), size=$('#wizSize').value, freq=$('#wizFreq').value;
+    var lines=[];
+    if(pick.type) lines.push('Type de propriété : '+pick.type);
+    if(pick.service) lines.push('Service souhaité : '+pick.service);
+    if(city) lines.push('Municipalité : '+city);
+    if(size) lines.push('Grandeur : '+size);
+    if(freq) lines.push('Fréquence : '+freq);
+    $('#message').value=lines.join('\n');
+    $('#contact').scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){ $('#name').focus(); },500);
+  });
+
+  /* ---------- Formulaire ---------- */
+  var form=$('#ctForm'), st=$('#fstatus');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var btn=$('button[type="submit"]',form), old=btn.textContent;
+    btn.textContent='Envoi en cours…'; btn.disabled=true;
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+      .then(function(r){
+        st.style.display='block';
+        if(r.ok){
+          st.textContent='✓ Merci ! Votre demande a bien été envoyée.';
+          st.style.color='var(--mid)'; form.reset();
+        }else{
+          st.textContent='Une erreur est survenue. Écrivez-moi directement par courriel.';
+          st.style.color='var(--brass)';
+        }
+      })
+      .catch(function(){
+        st.style.display='block';
+        st.textContent='Connexion impossible. Écrivez-moi directement par courriel.';
+        st.style.color='var(--brass)';
+      })
+      .finally(function(){ btn.textContent=old; btn.disabled=false; });
+  });
+})();
+</script>
+</body>
+</html>
