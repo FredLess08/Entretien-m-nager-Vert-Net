@@ -67,7 +67,7 @@
             overflow: hidden;
             width: calc(100% - 36px);
             margin: 18px auto 0;
-            padding: 3.6rem 6%;
+            padding: 2.6rem 6%;
             border-radius: 38px;
             color: #fff;
             background:
@@ -82,27 +82,17 @@
         }
         .page-head h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
         .page-head p { color: rgba(255,255,255,0.78); }
-        .page-head .lead { font-size: 1.08rem; max-width: 600px; margin-top: 1rem; }
-        .page-head .dates { font-size: 0.88rem; margin-top: 1.3rem; }
+        .page-head .dates { font-size: 0.92rem; margin-top: 0.8rem; }
 
         /* Contenu */
-        main { padding: 2.8rem 6% 4.5rem; }
-        main h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; margin: 2.6rem 0 0.7rem; }
-        main p + p, main ul + p, .responsable + p { margin-top: 0.9rem; }
-        main ul { list-style: none; margin-top: 0.4rem; }
-        main li { position: relative; padding: 0.25rem 0 0.25rem 1.2rem; }
-        main li::before { content: '•'; position: absolute; left: 0; color: var(--green-bright); font-weight: 700; }
+        main { padding: 2.4rem 6% 3.6rem; }
+        main h2 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; margin: 1.8rem 0 0.4rem; }
+        main h2:first-child { margin-top: 0; }
+        main p + p { margin-top: 0.9rem; }
         main strong { font-weight: 600; }
         main a { color: var(--green-dark); font-weight: 600; text-decoration: underline; text-decoration-color: var(--green-light); text-decoration-thickness: 2px; text-underline-offset: 3px; overflow-wrap: anywhere; }
         main a:hover { color: var(--green-mid); }
-        .brief { background: var(--green-pale); color: var(--green-darkest); border: 1px solid rgba(18,55,47,0.12); border-radius: 20px; padding: 1.6rem 1.8rem; }
-        .brief h2 { font-size: 1.1rem; margin: 0; }
-        .responsable { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem 1.5rem; }
-        .responsable span { display: block; }
-        .responsable a { font-size: 0.92rem; }
         .nowrap { white-space: nowrap; }
-        .responsable .role { color: var(--muted); font-size: 0.88rem; }
-        .responsable .qui { font-family: 'Sora', sans-serif; font-weight: 700; margin-bottom: 0.4rem; }
 
         /* Footer */
         footer { background: var(--ink); color: rgba(255,255,255,0.7); padding: 3.5rem 6% 2rem; text-align: center; line-height: 1.6; }
@@ -118,11 +108,9 @@
         footer small { display: block; margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; color: rgba(255,255,255,0.45); }
 
         @media (max-width: 560px) {
-            .page-head { padding: 2.6rem 7%; border-radius: 28px; }
+            .page-head { padding: 2.2rem 7%; border-radius: 28px; }
             .nav-back { padding: 0.6rem 1.1rem; font-size: 0.85rem; }
             .nav-back span { display: none; }
-            .responsable { padding: 1.1rem; }
-            .brief { padding: 1.3rem 1.3rem; }
         }
         @media (prefers-reduced-motion: reduce) {
             .nav-back, .fnav a, .fcontact a { transition: none; }
@@ -143,86 +131,26 @@
     <header class="page-head">
         <div class="wrap">
             <h1>Politique de confidentialité</h1>
-            <p class="lead">Voici les renseignements personnels que je recueille par ce site et par courriel, ce que j'en fais et les choix qui s'offrent à vous.</p>
-            <p class="dates">Entretien ménager Vert &amp; Net<br>En vigueur le 22&nbsp;décembre&nbsp;2026. Dernière mise à jour le 22&nbsp;décembre&nbsp;2026.</p>
+            <p class="dates">Entretien ménager Vert &amp; Net. En vigueur et mise à jour le 22&nbsp;décembre&nbsp;2026.</p>
         </div>
     </header>
 
     <main>
         <div class="wrap">
 
-            <div class="brief">
-                <h2>En bref</h2>
-                <ul>
-                    <li>Je recueille seulement ce que vous m'écrivez, pour vous répondre et préparer votre estimation.</li>
-                    <li>Ce site n'utilise ni témoins (cookies) ni outil de statistiques.</li>
-                    <li>Les services que j'utilise peuvent conserver vos renseignements à l'extérieur du Québec.</li>
-                    <li>Vous pouvez demander à les voir, à les corriger ou à les faire supprimer en m'écrivant.</li>
-                </ul>
-            </div>
-
-            <h2>Les renseignements que je recueille</h2>
-            <ul>
-                <li><strong>Par le formulaire de contact&nbsp;:</strong> votre nom et votre courriel, qui sont obligatoires, ainsi que votre numéro de téléphone, le type de service et votre message si vous choisissez de les indiquer.</li>
-                <li><strong>Par courriel ou par Messenger&nbsp;:</strong> ce que vous m'écrivez, avec l'adresse ou le nom de profil que vous utilisez.</li>
-                <li><strong>Automatiquement&nbsp;:</strong> pour afficher une page, votre navigateur transmet votre adresse IP aux services qui hébergent le site et fournissent ses polices de caractères. Je n'utilise pas cette information.</li>
-            </ul>
-            <p>Vous préférez ne pas remplir le formulaire? Appelez-moi au <a href="tel:4508218141">(450)&nbsp;821-8141</a>. Sans votre nom et un moyen de vous joindre, je ne pourrai toutefois pas préparer d'estimation.</p>
-
-            <h2>Pourquoi je les recueille</h2>
-            <ul>
-                <li>Répondre à vos questions et préparer votre estimation.</li>
-                <li>Planifier, offrir et facturer le service si vous devenez client ou cliente.</li>
-            </ul>
-            <p>Je ne m'en sers pas à d'autres fins sans vous demander votre accord.</p>
-
-            <h2>Témoins et suivi</h2>
-            <p>Ce site ne dépose aucun témoin de connexion (cookie) et n'utilise aucun outil pour vous identifier, vous localiser ou établir votre profil.</p>
-            <p>Les liens vers Facebook, Messenger, Google et Airbnb mènent à des sites qui ont leurs propres politiques.</p>
+            <h2>Ce que je recueille et pourquoi</h2>
+            <p>Votre nom, vos coordonnées et ce que vous me dites de vos besoins, par le formulaire du site, par courriel, par Messenger ou par téléphone. Seuls votre nom et un moyen de vous joindre sont nécessaires. Je m'en sers seulement pour vous répondre, préparer votre estimation, puis rendre et facturer le service.</p>
 
             <h2>Qui y a accès</h2>
-            <p>Moi seule. Les services suivants en reçoivent aussi une partie&nbsp;:</p>
-            <ul>
-                <li><strong>Formspree&nbsp;:</strong> ce que vous écrivez dans le formulaire et votre adresse IP, pour me transmettre votre demande.</li>
-                <li><strong>Gmail, de Google&nbsp;:</strong> les demandes que je reçois par courriel et nos échanges.</li>
-                <li><strong>Messenger, de Meta&nbsp;:</strong> les messages que vous m'y écrivez.</li>
-                <li><strong>GitHub&nbsp;:</strong> votre adresse IP, pour héberger le site et assurer sa sécurité.</li>
-                <li><strong>Google Fonts&nbsp;:</strong> votre adresse IP, pour afficher les polices de caractères du site.</li>
-            </ul>
-            <p>Ces entreprises peuvent conserver ces renseignements à l'extérieur du Québec.</p>
+            <p>Moi seule. Comme beaucoup de petites entreprises, j'utilise des services en ligne (formulaire, courriel, Messenger et hébergement du site) qui peuvent conserver ces renseignements et votre adresse IP à l'extérieur du Québec.</p>
 
             <h2>Combien de temps je les garde</h2>
-            <ul>
-                <li><strong>Demande sans suite&nbsp;:</strong> 6&nbsp;mois après notre dernier échange.</li>
-                <li><strong>Dossier de client&nbsp;:</strong> les renseignements liés à la facturation sont gardés six ans après la dernière année visée, comme l'exige Revenu Québec.</li>
-            </ul>
-            <p>Je les supprime ensuite, y compris dans Formspree et dans ma boîte courriel.</p>
-
-            <h2>Comment je les protège</h2>
-            <p>Le site et le formulaire utilisent une connexion chiffrée (https), et je suis la seule personne à avoir accès à vos demandes.</p>
-            <p>Si un incident présentait un risque de préjudice sérieux pour vous, je vous en aviserais, ainsi que la Commission d'accès à l'information.</p>
+            <p>Six mois après notre dernier échange. Pour la facturation, six ans, comme l'exige Revenu Québec. Je les supprime ensuite.</p>
 
             <h2>Vos droits</h2>
-            <p>Vous pouvez en tout temps&nbsp;:</p>
-            <ul>
-                <li>obtenir une copie des renseignements que je détiens à votre sujet;</li>
-                <li>faire corriger un renseignement inexact, incomplet ou équivoque;</li>
-                <li>retirer votre consentement à leur utilisation ou à leur communication;</li>
-                <li>demander leur suppression, sauf si une loi m'oblige à les garder.</li>
-            </ul>
-            <p>Écrivez-moi aux coordonnées ci-dessous. Je pourrais vous demander de confirmer votre identité, et je vous répondrai par écrit dans les 30&nbsp;jours.</p>
-
-            <h2>Questions et plaintes</h2>
-            <div class="responsable">
-                <span class="role">Responsable de la protection des renseignements personnels</span>
-                <span class="qui">Catherine Lessard, propriétaire</span>
-                <span><a href="mailto:entretienmenagervertetnet@gmail.com">entretienmenagervertetnet@gmail.com</a></span>
-                <span><a href="tel:4508218141">(450)&nbsp;821-8141</a></span>
-            </div>
-            <p>Pour porter plainte, décrivez-moi la situation par écrit. Je l'examinerai et je vous répondrai dans les 30&nbsp;jours. Si ma réponse ne vous satisfait pas, vous pouvez vous adresser à la <a href="https://www.cai.gouv.qc.ca" target="_blank" rel="noopener">Commission d'accès à l'information du Québec</a>, au <span class="nowrap">1&nbsp;888&nbsp;528-7741</span>.</p>
-
-            <h2>Si cette politique change</h2>
-            <p>Je publierai un avis sur ce site et je changerai la date de mise à jour en haut de cette page.</p>
+            <p>Vous pouvez en tout temps consulter vos renseignements, les faire corriger, retirer votre consentement ou porter plainte. Écrivez-moi et je vous répondrai par écrit dans les 30&nbsp;jours.</p>
+            <p><strong>Catherine Lessard</strong>, propriétaire et responsable de la protection des renseignements personnels<br><a href="mailto:entretienmenagervertetnet@gmail.com">entretienmenagervertetnet@gmail.com</a><br><a href="tel:4508218141">(450)&nbsp;821-8141</a></p>
+            <p>Si ma réponse ne vous satisfait pas, vous pouvez vous adresser à la <a href="https://www.cai.gouv.qc.ca" target="_blank" rel="noopener">Commission d'accès à l'information</a>, au <span class="nowrap">1&nbsp;888&nbsp;528-7741</span>.</p>
 
         </div>
     </main>
